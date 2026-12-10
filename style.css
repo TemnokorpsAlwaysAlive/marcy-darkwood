@@ -283,6 +283,11 @@ h1 {
   font-weight: 400;
 }
 
+.section-title h2 u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .section-title i {
   height: 1px;
   flex: 1;
@@ -309,6 +314,7 @@ h1 {
 
 .glosses strong {
   color: #512e20;
+  font-weight: 700;
 }
 
 .folio-footer {

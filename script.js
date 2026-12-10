@@ -1,8 +1,12 @@
 const candleButton = document.querySelector(".candle-toggle");
-const candleLabel = document.querySelector(".toggle-label");
+const candleLabel = candleButton?.querySelector(".toggle-label");
 
-candleButton.addEventListener("click", () => {
+candleButton?.addEventListener("click", () => {
   const isLit = document.body.classList.toggle("candlelit");
+
   candleButton.setAttribute("aria-pressed", String(isLit));
-  candleLabel.textContent = isLit ? "Apagar vela" : "Acender vela";
+
+  if (candleLabel) {
+    candleLabel.textContent = isLit ? "Apagar vela" : "Acender vela";
+  }
 });
