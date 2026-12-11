@@ -15,7 +15,7 @@
   <div class="page">
     <header class="topbar">
       <span class="archive-name" aria-hidden="true">✦</span>
-      <button class="candle-toggle" type="button" aria-pressed="false">
+      <button class="candle-toggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="hidden-eyes">
         <span aria-hidden="true">☼</span>
         <span class="toggle-label">Acender vela</span>
       </button>
@@ -57,7 +57,43 @@
         <span class="tear-mark" aria-hidden="true">⌄</span>
       </button>
 
-      <section class="hidden-page" id="hidden-eyes" aria-label="Revelação sob o rasgo" hidden>
-        <div class="eyes" role="img" aria-label="Dois olhos com pupilas cinzentas e espirais brancas">
+      <section class="hidden-page" id="hidden-eyes" aria-labelledby="marcy-title" hidden>
+        <div class="eyes" role="img" aria-label="Dois olhos com íris cinzentas e espirais brancas">
           <svg class="eye" viewBox="0 0 100 100" aria-hidden="true">
-            <path class="eye-white" d="M5 50 Q50 7
+            <defs>
+              <clipPath id="iris-clip-left">
+                <circle cx="50" cy="50" r="22"/>
+              </clipPath>
+            </defs>
+            <path class="eye-white" d="M5 50 Q50 7 95 50 Q50 93 5 50Z"/>
+            <circle class="eye-pupil" cx="50" cy="50" r="23"/>
+            <path class="eye-spiral" clip-path="url(#iris-clip-left)" d="M50 50 C58 50 59 42 53 40 C45 38 41 47 44 53 C48 62 60 62 64 54 C69 45 63 36 55 33 C44 29 34 38 34 49 C33 61 46 68 57 64 C69 60 74 48 69 38"/>
+          </svg>
+
+          <svg class="eye" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <clipPath id="iris-clip-right">
+                <circle cx="50" cy="50" r="22"/>
+              </clipPath>
+            </defs>
+            <path class="eye-white" d="M5 50 Q50 7 95 50 Q50 93 5 50Z"/>
+            <circle class="eye-pupil" cx="50" cy="50" r="23"/>
+            <path class="eye-spiral" clip-path="url(#iris-clip-right)" d="M50 50 C58 50 59 42 53 40 C45 38 41 47 44 53 C48 62 60 62 64 54 C69 45 63 36 55 33 C44 29 34 38 34 49 C33 61 46 68 57 64 C69 60 74 48 69 38"/>
+          </svg>
+        </div>
+
+        <div class="marcy-bio">
+          <h2 id="marcy-title">Marcy Darkwood</h2>
+          <p>Marcy Darkwood nasceu em 14 de novembro de 2004, na Inglaterra, descendente da antiga linhagem amaldiçoada de Amelia Darkwood. Possui baixa estatura, cabelos naturalmente rosados e olhos cinzentos, marcados por uma pequena espiral branca em suas íris.</p>
+
+          <p>Viveu na Inglaterra até os nove anos, quando se mudou com sua família para o Líbano. Foi pouco depois da mudança que a maldição de Astaroth começou a se manifestar. Sua mente foi gradualmente tomada por uma paranoia constante, acompanhada de alucinações e experiências que a deixavam incapaz de distinguir plenamente o real do sobrenatural. Seu sofrimento era agravado por sintomas semelhantes aos da tuberculose, como tosse persistente, fraqueza e dificuldades respiratórias. Apesar de não ser uma doença fatal, os sintomas nunca desapareciam.</p>
+
+          <p>Em busca de paz, Marcy aproximou-se da religião e eventualmente tornou-se freira. Encontrou conforto na oração e nas escrituras, dedicando grande parte de sua vida à Igreja. Entretanto, sua condição não melhorou. Com o passar do tempo, afastou-se da vida religiosa convencional e tornou-se ermitã, vivendo isolada da sociedade.</p>
+
+          <p>Atualmente, leva uma vida simples e solitária, ocupando seus dias com orações, leituras e pequenas tarefas. É uma mulher reservada e desconfiada, mas conserva certa gentileza. Não deseja riqueza, poder ou qualquer benefício sobrenatural; apenas gostaria de viver uma vida normal, algo que parece ter sido negado a ela muito antes de seu nascimento.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

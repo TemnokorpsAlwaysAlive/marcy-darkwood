@@ -1,5 +1,20 @@
 const candleButton = document.querySelector(".candle-toggle");
 const candleLabel = candleButton?.querySelector(".toggle-label");
+const tearButton = document.querySelector(".tear-trigger");
+const tearLabel = tearButton?.querySelector(".tear-label");
+const hiddenPage = document.querySelector("#hidden-eyes");
+
+function setRevealOpen(isOpen) {
+  if (!hiddenPage) return;
+
+  hiddenPage.hidden = !isOpen;
+  candleButton?.setAttribute("aria-expanded", String(isOpen));
+  tearButton?.setAttribute("aria-expanded", String(isOpen));
+
+  if (tearLabel) {
+    tearLabel.textContent = isOpen ? "Fechar o rasgo" : "Abrir o rasgo";
+  }
+}
 
 candleButton?.addEventListener("click", () => {
   const isLit = document.body.classList.toggle("candlelit");
@@ -9,21 +24,10 @@ candleButton?.addEventListener("click", () => {
   if (candleLabel) {
     candleLabel.textContent = isLit ? "Apagar vela" : "Acender vela";
   }
+
+  setRevealOpen(isLit);
 });
 
-const tearButton = document.querySelector(".tear-trigger");
-const hiddenPage = document.querySelector("#hidden-eyes");
-const tearLabel = tearButton?.querySelector(".tear-label");
-
-if (tearButton && hiddenPage) {
-  tearButton.addEventListener("click", () => {
-    const isOpen = tearButton.getAttribute("aria-expanded") !== "true";
-
-    tearButton.setAttribute("aria-expanded", String(isOpen));
-    hiddenPage.hidden = !isOpen;
-
-    if (tearLabel) {
-      tearLabel.textContent = isOpen ? "Fechar o rasgo" : "Abrir o rasgo";
-    }
-  });
-}
+tearButton?.addEventListener("click", () => {
+  setRevealOpen(hiddenPage?.hidden ?? false);
+});
