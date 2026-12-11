@@ -10,6 +10,7 @@ candleButton?.addEventListener("click", () => {
     candleLabel.textContent = isLit ? "Apagar vela" : "Acender vela";
   }
 });
+
 const tearButton = document.querySelector(".tear-trigger");
 const hiddenPage = document.querySelector("#hidden-eyes");
 const tearLabel = tearButton?.querySelector(".tear-label");
